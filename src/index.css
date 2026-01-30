@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FLEX Fuel Clothing Company Design System
+Fashion is the fuel that powers your confidence, individuality, and lifestyle.
+*/
+
+@layer base {
+  :root {
+    /* FLEX Fuel Brand Colors */
+    --flex-charcoal: 0 0% 20%; /* #333333 */
+    --flex-blue: 211 100% 50%; /* #007BFF */
+    --flex-orange: 24 100% 50%; /* #FF6600 */
+    --flex-gray: 210 17% 98%; /* #f8f9fa */
+    --flex-white: 0 0% 100%; /* #FFFFFF */
+    
+    /* Core System Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+
+    --primary: 211 100% 50%; /* Electric Blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 20%; /* Charcoal Black */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 24 100% 50%; /* Vibrant Orange */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 210 17% 98%;
+    --muted-foreground: 0 0% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 211 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Brand Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--flex-blue)), hsl(var(--flex-orange)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--flex-charcoal)) 0%, hsl(var(--flex-blue)) 100%);
+    --gradient-accent: linear-gradient(90deg, hsl(var(--flex-orange)), hsl(var(--flex-blue)));
+    
+    /* Shadows */
+    --shadow-brand: 0 10px 40px -10px hsl(var(--flex-blue) / 0.3);
+    --shadow-orange: 0 8px 32px -8px hsl(var(--flex-orange) / 0.4);
+    --shadow-elevation: 0 4px 20px -2px hsl(0 0% 0% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --border: 0 0% 15%;
+    --input: 0 0% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/80;
+  }
+}
+
+@layer components {
+  /* Hero Button */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-accent text-white font-semibold py-4 px-8 rounded-lg 
+           shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+  }
+
+  /* Brand Gradient Text */
+  .text-brand-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply bg-card rounded-xl overflow-hidden shadow-md hover:shadow-xl 
+           transition-all duration-300 hover:-translate-y-2 border border-border/50;
+  }
+
+  /* Flex Animation */
+  .flex-animation {
+    @apply animate-pulse;
+  }
+  
+  /* Badge Styles */
+  .badge-new {
+    @apply bg-gradient-to-r from-accent to-primary text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-sale {
+    @apply bg-gradient-to-r from-red-500 to-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  @keyframes flex-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-flex-bounce {
+    animation: flex-bounce 2s infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  /* Gradient Backgrounds */
+  .bg-brand-gradient {
+    background: var(--gradient-primary);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+}
